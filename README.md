@@ -222,6 +222,13 @@ Comments `RC_2026-07` + `RC_2026-08` (739M lines, two runs in parallel,
 Outputs of the original and the prefiltered run are cell-by-cell identical.
 Equivalence on edge cases: `python tests/test_equivalence.py`.
 
+These numbers were measured before the fixes for matching and output were
+added. Since then nulls stay null and nested fields are written as JSON, so the
+output is no longer byte-identical to `main` (which writes `None` and Python
+text); the benchmark checks that it holds the same records instead. On a
+synthetic 1M-line comment dump the fixes did not change the speed (10.1 s
+before, 10.5 s after, same peak memory).
+
 Reproduce the comparison on your own dump (baseline = `main`, output checked
 byte-for-byte, peak memory measured per run):
 
